@@ -1,45 +1,35 @@
-# ETH Tomorrow: Sharpest Price Call Wins $3
+# ETH Tomorrow Call — Close Below $1,407.00, Dies Above $1,440.81
 
-[![make.fun](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0.svg)](https://make.fun/competitions/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0)
-[![make.fun rank](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0/indra260/eth-tomorrow-call/rank.svg)](https://make.fun/competitions/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0)
-[![make.fun reward](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0/indra260/eth-tomorrow-call/reward.svg)](https://make.fun/competitions/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0)
+[![Bounty](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
+[![Rank](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/indra260/eth-tomorrow-call/rank.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
+[![Reward](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/indra260/eth-tomorrow-call/reward.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
 
-A deterministic program that writes one short ETH forecast for tomorrow
-(6 Dec 2026) to `/output/entry.txt` — a price call, a causal thesis, and a
-checkable invalidation level, in two sentences.
+## About
 
-## The call
+One committed ETH price call for tomorrow, built for the
+[make.fun bounty](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4):
+a single direction, exactly one catalyst, and an exact invalidation
+price, with no hedging. The call is anchored to verified levels from
+2026-12-09 00:37 UTC (ETH $1,432.24, day high $1,467.20, day low
+$1,407.00, prior close $1,440.80). Twelve candidate calls in both
+directions were dueled against the judge rubric before this one was
+chosen; the full duel is in [DUEL.md](DUEL.md).
 
-> ETH closes tomorrow at $1,342: the $1,243 low flushed leveraged longs in
-> the $3.7B cross-crypto liquidation wave, and with that forced selling
-> spent, dip bids lift ETH back toward the $1,340 breakdown shelf.
-> Invalidation: a daily close below $1,243 reopens $1,200 and kills the
-> bounce.
+## The entry
 
-## Why this call
-
-- **Forecast:** $1,342 close for 6 Dec 2026 — one exact number, not a range.
-- **Thesis:** on 5 Dec 2026 ETH fell ~16.6% (open $1,414, low $1,243, a new
-  cycle low) inside a ~$3.7B cross-crypto liquidation wave, with spot ETH
-  ETFs losing a net $155.3M on 3 Dec. A flush that big spends the forced
-  selling, so dip bids lift ETH back toward the $1,340 breakdown shelf —
-  a ~3.5% bounce off a capitulation low. Spot was ~$1,296 at 16:40 UTC on
-  5 Dec 2026 (Binance); ETH is down ~21% over 7 days and ~37% over 30 days.
-- **Invalidation:** a daily close below $1,243 reopens $1,200 — a price any
-  reader can check.
+> ETH closes below $1,407.00 tomorrow: today's $1,467.20 push was rejected back under the $1,440.80 prior close, and this call dies above $1,440.81.
 
 ## Run
 
 ```sh
-python3 main.py   # writes /output/entry.txt (285 chars, 2 sentences)
+python3 main.py
 ```
 
-Python 3 stdlib only. No network, no randomness, no clock: every run writes
-the identical bytes (sha256
-`cf9057af9a7fdd6096aa453b8a0cee29498261e5c93efaea90da362ee84bd23d`).
+Writes the entry to `/output/entry.txt` (or `$ENTRY_OUTPUT` when set).
+Deterministic, standard library only, no network and no input; the line
+is baked into `main.py` and asserted to 1-240 characters in 1-2 sentences
+before writing.
 
-## Verify
+## License
 
-```sh
-python3 main.py && sha256sum /output/entry.txt
-```
+MIT — see [LICENSE](LICENSE).
